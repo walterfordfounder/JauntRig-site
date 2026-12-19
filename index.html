@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>PocketRiff™: guitar rig, pedalboard &amp; cab simulator for Android</title>
+  <meta name="description" content="PocketRiff™ is a pocket-sized guitar rig for Android: virtual pedals, amps, speaker cab simulation, a tuner and multi-track recording. Coming soon." />
+  <meta name="author" content="Walter Calibo Jemina" />
+  <meta name="theme-color" content="#0D0D0F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PocketRiff™" />
+  <meta property="og:title" content="PocketRiff™: your guitar rig, in your pocket" />
+  <meta property="og:description" content="Pedals, amps, cab simulation, a tuner and multi-track recording. Coming soon to Android." />
+
+  <!-- ONLY AFTER YOU OWN pocketriff.net: remove this line and the closing one below.
+  <link rel="canonical" href="https://pocketriff.net/" />
+  <meta property="og:url" content="https://pocketriff.net/" />
+  <meta property="og:image" content="https://pocketriff.net/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "PocketRiff",
+    "operatingSystem": "Android",
+    "applicationCategory": "MultimediaApplication",
+    "description": "Guitar rig for Android with virtual pedals, amps, speaker cab simulation, a tuner and multi-track recording. Coming soon.",
+    "author": { "@type": "Person", "name": "Walter Calibo Jemina" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0D0D0F;
+      --surface-border: rgba(255, 255, 255, 0.08);
+      --aluminum: linear-gradient(145deg, #222328 0%, #151619 55%, #1c1d21 100%);
+      --amber: #F59E0B;
+      --text: #F4F4F5;
+      --muted: #A1A1AA;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 1.25rem;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.11), transparent 45%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 4px);
+    }
+
+    header {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .status-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(245, 158, 11, 0.08);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    main { width: 100%; max-width: 680px; text-align: center; margin: 4rem 0; }
+
+    h1 {
+      font-size: clamp(2.5rem, 7vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+
+    h1 span { color: var(--amber); }
+
+    .lead {
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hardware-panel {
+      background: var(--aluminum);
+      border: 1px solid var(--surface-border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: left;
+    }
+
+    .spec {
+      padding: 0.75rem;
+      border-radius: 12px;
+      background: rgba(13, 13, 15, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .spec-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      margin-bottom: 0.35rem;
+    }
+
+    .spec-value { font-size: 0.9rem; font-weight: 600; }
+
+    .soon { font-weight: 600; }
+
+    footer {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      border-top: 1px solid var(--surface-border);
+      padding-top: 1.25rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    @media (max-width: 600px) {
+      .hardware-panel { grid-template-columns: 1fr; }
+      main { margin: 2.75rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="logo-dot" aria-hidden="true"></span>PocketRiff™</div>
+    <span class="status-pill">Coming soon</span>
+  </header>
+
+  <main>
+    <h1>PocketRiff<span>™</span></h1>
+    <p class="lead">
+      A guitar rig in your pocket: virtual pedals, amps and cab simulation, for clean tones and tight chugs.
+    </p>
+
+    <section class="hardware-panel" aria-label="What is inside">
+      <div class="spec">
+        <div class="spec-label">Signal chain</div>
+        <div class="spec-value">Pedalboard &amp; noise gate</div>
+      </div>
+      <div class="spec">
+        <div class="spec-label">Cabinets</div>
+        <div class="spec-value">IR cab simulation</div>
+      </div>
+      <div class="spec">
+        <div class="spec-label">Workflow</div>
+        <div class="spec-value">Tuner &amp; multi-track recording</div>
+      </div>
+    </section>
+
+    <p class="soon">Coming soon to Android.</p>
+
+    <!-- Add the early access button and social links here, once each address is really yours. -->
+  </main>
+
+  <footer>PocketRiff™ · © 2026 Walter Calibo Jemina. All rights reserved.</footer>
+</body>
+</html>
